@@ -4253,3 +4253,117 @@ footer {
         transition-duration: 140ms !important;
     }
 }
+
+
+/* ══════════════════════════════════════════
+   Actualización visual 2026-12-21
+   Menos mayúsculas forzadas: los títulos grandes (h1/h2) siguen en Oswald
+   mayúsculas, que es la voz de la marca; subtítulos, menú y botones van en
+   texto normal, que se lee mejor y se ve más actual.
+══════════════════════════════════════════ */
+h3, h4,
+.home-why-item h4, .home-cat-content h3, .project-card h3, .project-card h4,
+.related-card .rc-name, .why-card-new h3, .app-body h3, .red-tk-caja h3 {
+    text-transform: none;
+    letter-spacing: 0;
+}
+.nav-links a,
+.btn-primary, .btn-secondary, .btn-outline, .btn-cotizar, .btn-calcular,
+.btn-hero-primary, .btn-hero-wa, .btn-wa-big, .btn-outline-light, .btn-outline-dark,
+.cert-callout-btn, .ccp-calc-btn, .home-cat-cta, .ccat-cta, .cat-link, .tip-link {
+    text-transform: none;
+    letter-spacing: 0.2px;
+}
+
+/* Buscador del inicio */
+.hero-buscar {
+    display: flex;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 520px;
+    margin: 1.2rem auto 1.4rem;
+    background: #fff;
+    border-radius: 999px;
+    padding: 5px;
+    box-shadow: 0 8px 28px rgba(0,0,0,0.25);
+}
+.hero-buscar input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    padding: 0 1rem;
+    font: 500 1rem var(--font-body);
+    color: var(--color-blue);
+    min-height: 46px;
+}
+.hero-buscar button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    border: 0;
+    border-radius: 999px;
+    background: var(--color-yellow);
+    color: #fff;
+    font: 700 0.95rem var(--font-body);
+    padding: 0 1.2rem;
+    min-height: 46px;
+    cursor: pointer;
+}
+.hero-buscar button:hover { filter: brightness(1.05); }
+.hero-buscar:focus-within { box-shadow: 0 0 0 3px rgba(240,128,24,0.5), 0 8px 28px rgba(0,0,0,0.25); }
+@media (max-width: 480px) {
+    .hero-buscar button span { display: none; }
+    .hero-buscar button { padding: 0 1rem; }
+}
+.sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
+
+/* Muro de Facebook con aviso detrás */
+.fb-recientes-titulo { margin-top: 2rem; font-weight: 600; color: var(--color-blue); }
+.fb-feed-wrap { position: relative; min-height: 300px; }
+.fb-feed-wrap iframe { position: relative; z-index: 1; background: transparent; }
+.fb-feed-respaldo {
+    position: absolute;
+    inset: 14px;
+    z-index: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    text-align: center;
+    padding: 1.5rem;
+    border: 2px dashed #cbd5e1;
+    border-radius: 10px;
+    color: #475569;
+    font-size: 0.95rem;
+}
+.fb-feed-respaldo svg { width: 40px; height: 40px; color: #1877f2; fill: currentColor; }
+
+/* Inicio en celular con buscador: logo más chico y botones lado a lado,
+   para que todo quepa en la primera pantalla. */
+@media (max-width: 600px) {
+    .hero-logo { width: 240px; margin-bottom: 0.8rem; }
+    .hero-sub { font-size: 0.78rem; letter-spacing: 1px; margin-bottom: 0; }
+    .hero-buscar { margin: 1rem auto 1rem; }
+    .hero-buttons { flex-direction: row !important; max-width: none !important; gap: 0.6rem !important; justify-content: center; }
+    .hero-buttons a { padding: 0.8rem 1rem !important; font-size: 0.9rem; flex: 1; justify-content: center; }
+}
+@media (max-width: 600px) {
+    .hero-content { width: 100%; box-sizing: border-box; }
+}
+@media (max-width: 600px) {
+    .hero-buttons { align-items: stretch !important; }
+    .hero-buttons a { display: flex; align-items: center; }
+    /* Las flechas tapaban el título; en celular se cambia de foto con los puntos. */
+    .carousel-prev, .carousel-next { display: none; }
+}
+
+/* Correos largos (ventas@construacerosramar.mx) no deben salirse de la
+   pantalla en celular: se parten donde haga falta. */
+.contact-info-item > div { min-width: 0; }
+.contact-info-item a[href^="mailto:"], .footer-col a[href^="mailto:"], footer a[href^="mailto:"] { overflow-wrap: anywhere; }

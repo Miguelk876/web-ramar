@@ -378,6 +378,8 @@ comments**. The commented-out example entry deliberately uses
 `ramar-promo-<nombre>.jpg` so the angle brackets break the regex; don't "fix" it
 into a real-looking path or the check will fail on a file that doesn't exist.
 
+**Deploy discipline (user, 2026-12-21):** *"no lo subas hasta que ya tengamos todo"* — batch changes and push to `main` only when the user says everything is ready.
+
 **Pulling promos automatically from Facebook was considered and deliberately not
 built** (2026-09-21). Reading a page's photos through the Graph API needs App
 Review plus Business Verification (~20 days, frequently rejected) and a token
@@ -393,7 +395,11 @@ new Meta widget on the page would.
 
 The user found the site *"algo anticuada"*. Done, at his choice:
 - **"¿Por qué elegirnos?" is compact**: 2 columns on phones (was 6 tall cards in one column), short texts, title *"Por qué comprar en RAMAR"* (was the unprovable *"Tu mejor opción"*). *"Precios competitivos — alianzas directas con las mejores marcas y proveedores"* was replaced by *"Material en existencia — más de 5,000 productos"*. Category cards are 230 px tall on phones (were 340). Home at 360 px went from ~8,700 px to ~6,700 px.
-- **The Meta page plugin is gone.** Tracking protection blocked it and left a big blank box. The Facebook tab now shows 6 own warehouse photos and a "Ver nuestro Facebook" button. Meta was removed from section 5 of `aviso-privacidad.html` (dated 2026-12-21) and `www.facebook.com` from the CSP `frame-src`. Don't put the plugin back without restoring both.
+- **Facebook tab: own photos, button, then the Meta page plugin.** The plugin was removed and then **restored the same day** at the user's request (*"que sí se vean mis publicaciones recientes"*). It now sits on top of `.fb-feed-respaldo`, a dashed box with a message, so a browser that blocks it shows that message instead of a blank hole. Meta stays in section 5 of `aviso-privacidad.html` (dated 2026-12-21) and `www.facebook.com` in the CSP `frame-src`.
+- **Home search box** (`.hero-buscar`) under the hero subtitle: a plain GET form to `catalogo.html?q=…`. The catalog reads `q` on load and runs `buscarEnTodo()` (skipped when the URL also carries `#p-<id>`).
+- **Less forced uppercase**: h1/h2 stay Oswald uppercase (brand voice); h3/h4, nav links and buttons are normal case — override block at the end of `styles.css`. On phones the hero logo is smaller, the two hero buttons sit side by side, and the carousel arrows are hidden (they covered the headline).
+- **Unprovable claims removed** (LFPC art. 32): "precios competitivos" (nosotros CTA), "premium" / "alta calidad" on Phillips cards, "Excelente maquinabilidad" on latón. Nosotros' *"Marcas reconocidas: Lincoln, Phillips y PHV"* became *"Más de 5,000 productos en existencia"* — no supplier lists.
+- The long `ventas@` address overflowed `contacto.html` at 360 px; `mailto:` links now wrap (`overflow-wrap: anywhere`).
 - **The "Contamos con las mejores marcas" section was removed.** ⛔ The user does **not** want suppliers shown to competitors (*"no quiero compartir mis proveedores con la competencia"*): no brand-logo wall, no supplier lists, no "alianzas con proveedores". Product brand badges inside the catalog are a separate matter — they say what the customer is buying.
 - Catalog menu fixed: Herramienta no longer lists *AXTech · Lincoln Electric*; Cerraduras no longer lists *aluminio · mueble*.
 

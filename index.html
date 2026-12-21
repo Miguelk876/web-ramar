@@ -127,6 +127,11 @@
                 <img src="assets/images/logo-horizontal.png" alt="Construaceros RAMAR" class="hero-logo">
                 <h1 class="hero-headline">DISTRIBUIDORA DE ACERO<br><span class="text-yellow">EN OAXACA</span></h1>
                 <p class="hero-sub">PTR · Varilla · Vigas IPR · Láminas · Pinturas · Herramienta</p>
+                <form class="hero-buscar" action="catalogo.html" method="get" role="search">
+                    <label for="hero-q" class="sr-only">Buscar en el catálogo</label>
+                    <input type="search" id="hero-q" name="q" autocomplete="off" placeholder="Busca: PTR 2, polín, cal 11…" required minlength="2">
+                    <button type="submit" aria-label="Buscar"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><span>Buscar</span></button>
+                </form>
                 <div class="hero-buttons">
                     <a href="catalogo.html" class="btn-hero-primary">Explorar catálogo <i class="fa-solid fa-arrow-right"></i></a>
                     <a href="https://wa.me/5219512283263" target="_blank" class="btn-hero-wa"><i class="fa-brands fa-whatsapp"></i> Cotizar ahora</a>
@@ -292,8 +297,9 @@
                 </div>
 
                 <div class="redes-paneles">
-                    <!-- Facebook: fotos propias y botón. El muro de Meta se quitó el 2026-12-21:
-                         los navegadores lo bloqueaban y dejaba un hueco en blanco. -->
+                    <!-- Facebook: fotos propias, botón y el muro de publicaciones recientes.
+                         El muro lleva un aviso detrás (.fb-feed-respaldo) para que,
+                         si el navegador lo bloquea, no quede un hueco en blanco. -->
                     <div class="red-panel red-panel-fb active" id="panel-fb" role="tabpanel" aria-labelledby="tab-fb">
                         <p class="red-panel-intro">Promociones y material que va llegando. Lo publicamos primero en Facebook.</p>
                         <div class="red-galeria">
@@ -307,6 +313,24 @@
                         <a href="https://www.facebook.com/ConstruacerosRamarOficial" target="_blank" rel="noopener" class="red-cta red-cta-fb">
                             <svg aria-hidden="true" focusable="false"><use href="#ico-facebook"/></svg> Ver nuestro Facebook
                         </a>
+                        <p class="red-panel-intro fb-recientes-titulo">Nuestras publicaciones recientes</p>
+                        <!-- El muro va encima de un aviso. Si el navegador lo bloquea,
+                             se ve el aviso en vez de un hueco en blanco. -->
+                        <div class="fb-feed-wrap">
+                            <div class="fb-feed-respaldo" aria-hidden="true">
+                                <svg focusable="false"><use href="#ico-facebook"/></svg>
+                                <p>Si no ves las publicaciones aquí, tu navegador está bloqueando Facebook. Toca <strong>Ver nuestro Facebook</strong>.</p>
+                            </div>
+                            <iframe
+                                src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2FConstruacerosRamarOficial&tabs=timeline&width=500&height=560&small_header=true&adapt_container_width=true&hide_cover=true&show_facepile=false"
+                                width="500" height="560"
+                                style="border:none;overflow:hidden;max-width:100%;"
+                                scrolling="no" frameborder="0" allowfullscreen="true"
+                                allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+                                loading="lazy"
+                                title="Publicaciones recientes de Construaceros RAMAR en Facebook">
+                            </iframe>
+                        </div>
                     </div>
 
                     <!-- Instagram: fotos reales de bodega como antesala, sin simular el feed -->
