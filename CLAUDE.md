@@ -389,6 +389,14 @@ publishing directly. Note that a server-side pull sends no visitor data to Meta,
 so it would **not** require changing `aviso-privacidad.html` — but embedding any
 new Meta widget on the page would.
 
+## Home refresh — 2026-12-21
+
+The user found the site *"algo anticuada"*. Done, at his choice:
+- **"¿Por qué elegirnos?" is compact**: 2 columns on phones (was 6 tall cards in one column), short texts, title *"Por qué comprar en RAMAR"* (was the unprovable *"Tu mejor opción"*). *"Precios competitivos — alianzas directas con las mejores marcas y proveedores"* was replaced by *"Material en existencia — más de 5,000 productos"*. Category cards are 230 px tall on phones (were 340). Home at 360 px went from ~8,700 px to ~6,700 px.
+- **The Meta page plugin is gone.** Tracking protection blocked it and left a big blank box. The Facebook tab now shows 6 own warehouse photos and a "Ver nuestro Facebook" button. Meta was removed from section 5 of `aviso-privacidad.html` (dated 2026-12-21) and `www.facebook.com` from the CSP `frame-src`. Don't put the plugin back without restoring both.
+- **The "Contamos con las mejores marcas" section was removed.** ⛔ The user does **not** want suppliers shown to competitors (*"no quiero compartir mis proveedores con la competencia"*): no brand-logo wall, no supplier lists, no "alianzas con proveedores". Product brand badges inside the catalog are a separate matter — they say what the customer is buying.
+- Catalog menu fixed: Herramienta no longer lists *AXTech · Lincoln Electric*; Cerraduras no longer lists *aluminio · mueble*.
+
 ## Quote list (`catalogo.html`)
 
 `lista` is a `Map` of product id → `{producto, cantidad}`, mirrored into `sessionStorage` under `ramar-cotizacion` as `[[id, cantidad], …]`. `enviarLista()` builds one WhatsApp message with every line. The target number comes from `waDeSucursal()`.
