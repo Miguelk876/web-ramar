@@ -211,7 +211,7 @@ workbench for a carpentry shop are uses of products RAMAR sells — they stay.
 
 **Do not mention the intermediate trade name "Perfiles de Antequera"** — removed on user request; more corporate changes are expected and they don't want that history on the site. Don't explain "RAMAR" as surname initials either (see the privacy note).
 
-**Branches vs. the sheet — resolved 2026-09-18.** The sheet lists a **Lachigolo** branch: it is **not** a RAMAR branch and must **not** be added to `ubicaciones.html`, the sitemap or the JSON-LD. The sheet predates **Tlacolula**, which is correct as it stands (badge "Próximamente", no `openingHours` in its JSON-LD) — leave it alone.
+**Branches vs. the sheet — resolved 2026-09-18.** The sheet lists a **Lachigolo** branch: it is **not** a RAMAR branch and must **not** be added to `ubicaciones.html`, the sitemap or the JSON-LD. The sheet predates **Tlacolula**, which **opened in December 2026** (user, 2026-12-21: *"ya abrimos la sucursal"*). Its "Próximamente" badge, the "aún no está abierta al público" line and "(próximamente)" in `cotizacion.js` were removed. Its hours were not confirmed yet, so its card and JSON-LD carry no horario / `openingHours` until the user gives them.
 
 ## Privacy notice — keep it accurate
 
