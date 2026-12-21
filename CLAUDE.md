@@ -403,6 +403,17 @@ The user found the site *"algo anticuada"*. Done, at his choice:
 - **The "Contamos con las mejores marcas" section was removed.** ⛔ The user does **not** want suppliers shown to competitors (*"no quiero compartir mis proveedores con la competencia"*): no brand-logo wall, no supplier lists, no "alianzas con proveedores". Product brand badges inside the catalog are a separate matter — they say what the customer is buying.
 - Catalog menu fixed: Herramienta no longer lists *AXTech · Lincoln Electric*; Cerraduras no longer lists *aluminio · mueble*.
 
+## Menú "de acero" (2026-12-21)
+
+The user found the mobile menu dull (*"está muy sonso… algo de acero, como una viga saliendo e impactando"*) and loved the result (*"está padrísimo"*).
+- **Phone (≤ 900 px):** opening the menu drops the panel (clip-path), then a **realistic IPR beam** — dark mill-scale steel, flange edges, plain I-section end, **no text on it** (the user rejected a stamped *CONSTRUACEROS RAMAR*: *"quitas el nombre"*) — slides in from the left and **hits the right edge**: panel shake, flash and 12 streak sparks. Then the links fall in staggered as big Oswald uppercase rows with a chevron; the current page has an orange bar. A footer row adds **Cotizar por WhatsApp** and **Contacto** (Contacto was missing from the phone menu). A dark veil closes it on tap; Escape closes it; the hamburger becomes an orange X. On short screens (landscape) the menu scrolls; `.nav-links > li { flex-shrink: 0 }` stops the rows (and the beam) from being squashed to 0 px.
+- **Computer (≥ 901 px):** a thin steel beam sits under the navbar. It slides in and hits the right edge with sparks **only when the visitor enters the site** (`document.referrer` from another host or none) — not on every internal click. Nothing is stored in the browser. Nav hover/active underline is an orange "weld bead".
+- Everything is built by `main.js` (`li.nav-viga`, `li.nav-pie`, `.nav-velo`, `.barra-viga`), so the 8 pages' HTML did not change. `prefers-reduced-motion` turns all of it off.
+- Tested at 320×568, 360×640, 390×844, 740×360 (landscape), 1024×768, 1366×768 and 1920×1080 on index, catálogo and contacto: no horizontal scroll, every tap target ≥ 44 px, no JS errors.
+- ⛔ The beam end is plain steel: never paint it (painted ends are the internal calibre code).
+
+⛔ **Rule from the user (2026-12-21): every design change must work on a computer and on any phone, down to the most basic one** (*"Teléfono, cualquier tipo de teléfono, y hasta el más básico, y computadora. Siempre debes hacer eso."*). Test at least 320 px, 360 px, a landscape phone, a tablet and a desktop before showing it, and keep animations on transform/opacity so cheap phones stay smooth.
+
 ## Quote list (`catalogo.html`)
 
 `lista` is a `Map` of product id → `{producto, cantidad}`, mirrored into `sessionStorage` under `ramar-cotizacion` as `[[id, cantidad], …]`. `enviarLista()` builds one WhatsApp message with every line. The target number comes from `waDeSucursal()`.

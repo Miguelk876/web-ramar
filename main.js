@@ -1,23 +1,81 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // Mobile menu toggle
+    // Menú del teléfono: una viga entra de lado, pega contra el borde y
+    // después caen los enlaces. Todo lo arma este archivo, así las 8 páginas
+    // no copian HTML extra.
     const hamburger = document.querySelector('.hamburger');
     const navLinks = document.querySelector('.nav-links');
 
     if (hamburger && navLinks) {
-        hamburger.addEventListener('click', () => {
-            const abierto = navLinks.classList.toggle('active');
-            hamburger.setAttribute('aria-expanded', abierto);
-            hamburger.setAttribute('aria-label', abierto ? 'Cerrar menú' : 'Abrir menú');
+        const sinMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+        // La viga (solo decoración: los lectores de pantalla no la anuncian).
+        const viga = document.createElement('li');
+        viga.className = 'nav-viga';
+        viga.setAttribute('aria-hidden', 'true');
+        viga.innerHTML =
+            '<span class="nav-viga-perfil"></span>' +
+            '<span class="nav-chispas"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>';
+        navLinks.prepend(viga);
+
+        // Contacto y WhatsApp al pie del menú (en el teléfono el botón
+        // "Contacto" de la barra no cabe y quedaba fuera del menú).
+        const pie = document.createElement('li');
+        pie.className = 'nav-pie';
+        pie.innerHTML =
+            '<a href="https://wa.me/5219512283263" target="_blank" rel="noopener" class="nav-pie-wa">' +
+            '<i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Cotizar por WhatsApp</a>' +
+            '<a href="contacto.html" class="nav-pie-contacto">Contacto</a>';
+        navLinks.append(pie);
+
+        // Numerar los enlaces para escalonar su entrada.
+        navLinks.querySelectorAll(':scope > li:not(.nav-viga):not(.nav-pie)').forEach((li, i) => {
+            li.style.setProperty('--i', i);
         });
 
-        // Close menu when clicking a link
-        document.querySelectorAll('.nav-links a').forEach(link => {
-            link.addEventListener('click', () => {
-                navLinks.classList.remove('active');
-                hamburger.setAttribute('aria-expanded', 'false');
-                hamburger.setAttribute('aria-label', 'Abrir menú');
-            });
+        // En computadora: la viga corre bajo la barra y pega contra la
+        // orilla solo al entrar al sitio (si viene de otra página del sitio,
+        // ya la vio). No guarda nada en el navegador.
+        const navbar = document.querySelector('.navbar');
+        if (navbar) {
+            const vigaBarra = document.createElement('div');
+            vigaBarra.className = 'barra-viga';
+            vigaBarra.setAttribute('aria-hidden', 'true');
+            vigaBarra.innerHTML = '<span class="barra-viga-perfil"></span><span class="nav-chispas"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>';
+            navbar.appendChild(vigaBarra);
+            let deAqui = false;
+            try { deAqui = document.referrer && new URL(document.referrer).host === location.host; } catch (e) {}
+            if (!deAqui && !sinMovimiento.matches) navbar.classList.add('barra-entra');
+        }
+
+        const velo = document.createElement('div');
+        velo.className = 'nav-velo';
+        document.body.appendChild(velo);
+
+        let cierre;
+        function abrir() {
+            clearTimeout(cierre);
+            navLinks.classList.remove('cerrando');
+            navLinks.classList.add('active');
+            document.body.classList.add('menu-abierto');
+            hamburger.setAttribute('aria-expanded', 'true');
+            hamburger.setAttribute('aria-label', 'Cerrar menú');
+        }
+        function cerrar() {
+            if (!navLinks.classList.contains('active')) return;
+            hamburger.setAttribute('aria-expanded', 'false');
+            hamburger.setAttribute('aria-label', 'Abrir menú');
+            document.body.classList.remove('menu-abierto');
+            if (sinMovimiento.matches) { navLinks.classList.remove('active'); return; }
+            navLinks.classList.add('cerrando');
+            cierre = setTimeout(() => navLinks.classList.remove('active', 'cerrando'), 220);
+        }
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.contains('active') && !navLinks.classList.contains('cerrando') ? cerrar() : abrir();
         });
+        velo.addEventListener('click', cerrar);
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrar(); });
+        navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', cerrar));
     }
 
     // Scroll animation for sections

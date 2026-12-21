@@ -4367,3 +4367,211 @@ h3, h4,
    pantalla en celular: se parten donde haga falta. */
 .contact-info-item > div { min-width: 0; }
 .contact-info-item a[href^="mailto:"], .footer-col a[href^="mailto:"], footer a[href^="mailto:"] { overflow-wrap: anywhere; }
+
+/* ══════════════════════════════════════════
+   Menú del teléfono "de acero" (2026-12-21)
+   Al abrir: la placa baja, una viga IPR entra desde la izquierda y pega
+   contra el borde derecho (sacudida + chispas), y luego caen los enlaces.
+   En computadora: la viga corre bajo la barra al entrar al sitio y el
+   subrayado del menú es un cordón de soldadura.
+══════════════════════════════════════════ */
+.nav-viga, .nav-pie, .nav-velo, .barra-viga { display: none; }
+.nav-chispas { position: absolute; }
+.nav-chispas i {
+    position: absolute; width: 14px; height: 2px; border-radius: 2px; opacity: 0;
+    background: linear-gradient(90deg, transparent, #ffe9b8 40%, #fff);
+    box-shadow: 0 0 6px 1px var(--color-yellow);
+    transform-origin: right center;
+}
+.nav-chispas i:nth-child(1) { --x: -70px; --y: -60px; --r: 40deg; --d: 0.025s; }
+.nav-chispas i:nth-child(2) { --x: -110px; --y: -22px; --r: 12deg; --d: 0.050s; }
+.nav-chispas i:nth-child(3) { --x: -95px; --y: 30px; --r: -15deg; --d: 0.075s; }
+.nav-chispas i:nth-child(4) { --x: -60px; --y: 64px; --r: -45deg; --d: 0.000s; }
+.nav-chispas i:nth-child(5) { --x: -30px; --y: -80px; --r: 70deg; --d: 0.025s; }
+.nav-chispas i:nth-child(6) { --x: -140px; --y: 6px; --r: 0deg; --d: 0.050s; }
+.nav-chispas i:nth-child(7) { --x: -40px; --y: 40px; --r: -40deg; --d: 0.075s; }
+.nav-chispas i:nth-child(8) { --x: -120px; --y: -50px; --r: 22deg; --d: 0.000s; }
+.nav-chispas i:nth-child(9) { --x: -20px; --y: 72px; --r: -75deg; --d: 0.025s; }
+.nav-chispas i:nth-child(10) { --x: -85px; --y: -85px; --r: 45deg; --d: 0.050s; }
+.nav-chispas i:nth-child(11) { --x: -150px; --y: 40px; --r: -14deg; --d: 0.075s; }
+.nav-chispas i:nth-child(12) { --x: -55px; --y: -20px; --r: 20deg; --d: 0.000s; }
+.nav-chispas::after { /* destello del golpe */
+    content: ''; position: absolute; right: -14px; top: -40px; width: 60px; height: 80px; border-radius: 50%;
+    background: radial-gradient(closest-side, #fff, rgba(255,214,140,.9) 30%, rgba(240,128,24,.45) 60%, transparent);
+    opacity: 0;
+}
+
+
+@media (max-width: 900px) {
+    .nav-links {
+        gap: 0;
+        padding: 0 0 1.2rem;
+        text-align: left;
+        overflow-x: hidden;
+        overflow-y: auto;
+        max-height: calc(100vh - 62px);
+        max-height: calc(100dvh - 62px);
+        overscroll-behavior: contain;
+        background:
+            repeating-linear-gradient(90deg, rgba(255,255,255,.025) 0 1px, transparent 1px 3px),
+            linear-gradient(180deg, #24355f 0%, #1C2B54 45%, #131f3d 100%);
+        border-bottom: 4px solid var(--color-yellow);
+        box-shadow: 0 18px 40px rgba(0,0,0,.45);
+    }
+    .nav-links > li { flex-shrink: 0; }
+    .nav-links.active { animation: placa-baja .28s cubic-bezier(.2,.8,.2,1) both, impacto .32s .62s ease-out; }
+    .nav-links.cerrando { animation: placa-sube .2s ease-in both; }
+
+    /* La viga: patín, alma con sello de fábrica, patín */
+    .nav-links .nav-viga {
+        display: block;
+        position: relative;
+        height: 48px;
+        margin: .5rem 0 .5rem;
+    }
+    .nav-viga-perfil {
+        position: absolute; inset: 0 26px 0 0;
+        background:
+            /* cascarilla de laminación: manchas y rayado del acero */
+            repeating-linear-gradient(90deg, rgba(255,255,255,.035) 0 2px, transparent 2px 7px, rgba(0,0,0,.05) 7px 9px, transparent 9px 17px),
+            radial-gradient(ellipse 60px 8px at 18% 52%, rgba(90,70,55,.28), transparent 70%),
+            radial-gradient(ellipse 90px 10px at 63% 45%, rgba(20,24,30,.35), transparent 70%),
+            radial-gradient(ellipse 40px 6px at 84% 60%, rgba(110,85,60,.22), transparent 70%),
+            linear-gradient(180deg,
+              #9ea4ab 0%, #6f757d 6%, #4a4f57 15%, #2c3037 19%,   /* canto del patín superior */
+              #3d424a 20%, #50565e 36%, #474c54 60%, #3a3f46 80%, /* alma */
+              #24282e 81%, #5a6068 86%, #7c828a 93%, #50555c 100%); /* patín inferior */
+        border-top: 1px solid #b9bec4;
+        box-shadow: 0 10px 18px rgba(0,0,0,.55), 0 2px 0 rgba(0,0,0,.35);
+        transform: translateX(-110%);
+    }
+    .nav-viga-perfil::before { /* la punta: sección en I, acero cortado */
+        content: ''; position: absolute; top: 0; bottom: 0; right: -26px; width: 26px;
+        background: linear-gradient(135deg, #8d939b, #5f656d 45%, #a6acb3 70%, #6a7078);
+        clip-path: polygon(0 0,100% 0,100% 19%,60% 19%,60% 81%,100% 81%,100% 100%,0 100%,0 81%,40% 81%,40% 19%,0 19%);
+    }
+    .nav-links.active .nav-viga-perfil { animation: viga-entra .5s .14s cubic-bezier(.55,0,.9,.6) forwards; }
+
+    /* Chispas al pegar */
+    .nav-chispas { position: absolute; right: 2px; top: 50%; }
+    .nav-links.active .nav-chispas i { animation: chispa .55s ease-out forwards; animation-delay: calc(.62s + var(--d)); }
+    .nav-links.active .nav-chispas::after { animation: destello .35s .6s ease-out; }
+
+    /* Enlaces: placas que caen una tras otra */
+    .nav-links > li:not(.nav-viga):not(.nav-pie) {
+        border-bottom: 1px solid rgba(255,255,255,.07);
+        margin: 0 1.2rem;
+    }
+    .nav-links.active > li:not(.nav-viga):not(.nav-pie),
+    .nav-links.active .nav-pie {
+        animation: placa-entra .38s calc(.66s + var(--i, 5) * .06s) cubic-bezier(.2,.9,.3,1.2) both;
+    }
+    .nav-links > li > a:not(.nav-pie-wa):not(.nav-pie-contacto) {
+        justify-content: space-between;
+        min-height: 52px;
+        padding: 0 .4rem 0 1rem;
+        font: 600 1.25rem/1 var(--font-heading);
+        text-transform: uppercase;
+        letter-spacing: .08em;
+        border-left: 4px solid transparent;
+    }
+    .nav-links > li > a:not(.nav-pie-wa):not(.nav-pie-contacto)::before {
+        content: ''; order: 2; width: 10px; height: 10px;
+        border-top: 3px solid var(--color-yellow); border-right: 3px solid var(--color-yellow);
+        transform: rotate(45deg); opacity: .55; transition: transform .2s, opacity .2s;
+    }
+    .nav-links > li > a[style*="color: var(--color-yellow)"] {
+        border-left-color: var(--color-yellow);
+        background: linear-gradient(90deg, rgba(240,128,24,.16), transparent 70%);
+    }
+    .nav-links > li > a:active::before { transform: translateX(4px) rotate(45deg); opacity: 1; }
+
+    /* Pie del menú */
+    .nav-links .nav-pie {
+        display: flex; gap: .6rem; margin: 1rem 1.2rem 0;
+    }
+    .nav-pie a {
+        flex: 1; display: flex; align-items: center; justify-content: center; gap: .45rem;
+        min-height: 48px; border-radius: 10px; font-weight: 700; font-size: .95rem; text-decoration: none;
+    }
+    .nav-pie-wa { background: #25D366; color: #fff !important; }
+    .nav-pie-contacto { background: var(--color-yellow); color: #fff !important; flex: .7 !important; }
+
+    /* Fondo oscuro detrás del menú (tocarlo cierra) */
+    .nav-velo {
+        display: block; position: fixed; inset: 62px 0 0; z-index: 999;
+        background: rgba(8,14,30,.55); opacity: 0; pointer-events: none; transition: opacity .25s;
+    }
+    body.menu-abierto .nav-velo { opacity: 1; pointer-events: auto; }
+
+    /* Hamburguesa → X */
+    .hamburger .line { transition: transform .25s ease, opacity .2s ease; }
+    .hamburger[aria-expanded="true"] .line:nth-child(1) { transform: translateY(13px) rotate(45deg); background: var(--color-yellow); }
+    .hamburger[aria-expanded="true"] .line:nth-child(2) { opacity: 0; }
+    .hamburger[aria-expanded="true"] .line:nth-child(3) { transform: translateY(-13px) rotate(-45deg); background: var(--color-yellow); }
+}
+
+@keyframes placa-baja { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes placa-sube { from { clip-path: inset(0 0 0 0); opacity: 1; } to { clip-path: inset(0 0 100% 0); opacity: .6; } }
+@keyframes viga-entra { to { transform: translateX(0); } }
+@keyframes impacto {
+    0% { transform: translate(0,0); } 15% { transform: translate(7px,-1px); } 35% { transform: translate(-5px,1px); }
+    55% { transform: translate(3px,0); } 75% { transform: translate(-1px,0); } 100% { transform: translate(0,0); }
+}
+@keyframes chispa {
+    0% { opacity: 1; transform: translate(0,0) rotate(var(--r)) scaleX(.4); }
+    25% { opacity: 1; transform: translate(calc(var(--x) * .35), calc(var(--y) * .35)) rotate(var(--r)) scaleX(1.6); }
+    100% { opacity: 0; transform: translate(var(--x), calc(var(--y) + 18px)) rotate(var(--r)) scaleX(.5); }
+}
+@keyframes destello { 0% { opacity: 0; transform: scale(.4); } 30% { opacity: 1; } 100% { opacity: 0; transform: scale(1.6); } }
+@keyframes placa-entra { from { opacity: 0; transform: translateX(-36px); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 900px) and (prefers-reduced-motion: reduce) {
+    .nav-links.active, .nav-links.cerrando,
+    .nav-links.active .nav-viga-perfil, .nav-links.active .nav-chispas i,
+    .nav-links.active > li { animation: none !important; }
+    .nav-viga-perfil { transform: none; }
+}
+
+/* Teléfonos de 320 px y pantallas bajas (teléfono acostado) */
+@media (max-width: 360px) {
+    .nav-links > li > a:not(.nav-pie-wa):not(.nav-pie-contacto) { font-size: 1.1rem; min-height: 48px; }
+    .nav-pie { flex-direction: column; }
+    .nav-pie-contacto { flex: 1 !important; }
+}
+@media (max-width: 900px) and (max-height: 480px) {
+    .nav-links .nav-viga { height: 34px; margin: .3rem 0; }
+    .nav-links > li > a:not(.nav-pie-wa):not(.nav-pie-contacto) { min-height: 44px; font-size: 1.05rem; }
+}
+
+/* Computadora y tablet: viga bajo la barra + soldadura al pasar el mouse */
+@media (min-width: 901px) {
+    .barra-viga {
+        display: block; position: absolute; left: 0; right: 0; bottom: -7px; height: 7px;
+        pointer-events: none; overflow: visible;
+    }
+    .barra-viga-perfil {
+        position: absolute; inset: 0;
+        background: repeating-linear-gradient(90deg, rgba(255,255,255,.04) 0 2px, transparent 2px 9px), linear-gradient(180deg, #9ea4ab 0%, #3a3f46 25%, #50565e 55%, #2c3037 80%, #7c828a 100%);
+        box-shadow: 0 3px 8px rgba(0,0,0,.35);
+    }
+    .barra-viga .nav-chispas { right: 0; top: 3px; }
+    .navbar.barra-entra .barra-viga-perfil { animation: barra-viga-entra .7s .15s cubic-bezier(.55,0,.9,.6) both; }
+    .navbar.barra-entra .nav-chispas i { animation: chispa .55s ease-out forwards; animation-delay: calc(.85s + var(--d)); }
+    .navbar.barra-entra .nav-chispas::after { animation: destello .35s .82s ease-out; }
+    .navbar.barra-entra .barra-viga { animation: impacto .32s .85s ease-out; }
+
+    /* Subrayado como cordón de soldadura */
+    .nav-links a::after {
+        height: 3px; bottom: -2px; border-radius: 2px;
+        background: linear-gradient(90deg, #ffd08a, var(--color-yellow) 40%, #c85f0a);
+        box-shadow: 0 0 8px rgba(240,128,24,.7);
+        transition: width .3s cubic-bezier(.2,.8,.2,1);
+    }
+    .nav-links a[style*="color: var(--color-yellow)"]::after { width: 100%; }
+}
+@keyframes barra-viga-entra { from { transform: translateX(-100%); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+    .navbar.barra-entra .barra-viga-perfil, .navbar.barra-entra .nav-chispas i,
+    .navbar.barra-entra .nav-chispas::after, .navbar.barra-entra .barra-viga { animation: none !important; }
+}
