@@ -957,6 +957,11 @@ Deliberately **not** changed:
 - **Matriz's branch card** in `ubicaciones.html` (and its LocalBusiness JSON-LD) keeps `ramar.matriz@gmail.com` — that is the branch's own address.
 - **The privacy notice's ARCO / opt-out address** stays `ramar.matriz@gmail.com`. Section 4 now says the form also reaches ventas@ via Google Workspace; notice dated 2026-11-20.
 
+### Correos por área (2026-12-21)
+
+Google Workspace groups of the domain, taken from the user's own welcome emails. `contacto.html` → *Datos de Contacto* lists the public ones under **"Correos por área"**: ventas@ (ventas y cotizaciones) · contabilidad@ (facturación, also named in the "¿Facturan?" FAQ, visible text and JSON-LD) · herrajes@ · logistica@ (entregas) · compras@ (proveedores) · recursoshumanos@ (bolsa de trabajo) · marketing@ (publicidad y redes). **Not published, internal:** sistemas@, inventarios@, coordinacion@. Never publish the people's names behind the groups or their personal `nombre.apellido@` addresses. ventas@ stays the single email in the footers. Each address carries `<wbr>` before the `@` so it breaks cleanly at 360 px.
+⚠️ Google Groups may reject mail from outside the domain by default — each group needs "Quién puede publicar: cualquier usuario de la Web". The user must confirm that in groups.google.com.
+
 ### Phone numbers — fijo vs WhatsApp (NOT interchangeable)
 
 - Navbar + floating button: `951 228 3263` → WhatsApp `https://wa.me/5219512283263` (never `tel:`)
@@ -1056,7 +1061,7 @@ hidden `_subject` field of the contact form in `contacto.html` read *"Nueva
 cotización desde construacerosramar.com"*. It was corrected to `.mx` and the
 whole site is now free of `.com` mentions — keep it that way.
 
-⚠️ **Two Instagram accounts exist**: `@ramar.oficial` (the one the site links)
+✅ **Instagram: `@ramar.oficial` is the current account** (user, 2026-12-21). All 12 Instagram links on the site already point to it. `@construaceros.ramar` is not used — don't link it.
 and `@construaceros.ramar`. The user has not said which is current. Don't change
 the social links until he does.
 

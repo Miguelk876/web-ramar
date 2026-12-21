@@ -37,7 +37,7 @@
           "name": "¿Facturan?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Sí, todas nuestras ventas pueden facturarse. Pídela en el mostrador al momento de tu compra o escríbenos con tu ticket. Solo necesitamos cuatro datos: RFC, razón social o nombre, código postal del domicilio fiscal y régimen fiscal, más un correo electrónico para enviarte el archivo. No necesitas entregarnos tu Constancia de Situación Fiscal. Si ya pasó el mes de tu compra tampoco hay problema: puedes pedir tu factura en cualquier momento del mismo año en que la hiciste. Entre más pronto la pidas, más fácil nos es localizar tu venta."
+            "text": "Sí, todas nuestras ventas pueden facturarse. Pídela en el mostrador al momento de tu compra o escríbenos con tu ticket, por WhatsApp o al correo contabilidad@construacerosramar.mx. Solo necesitamos cuatro datos: RFC, razón social o nombre, código postal del domicilio fiscal y régimen fiscal, más un correo electrónico para enviarte el archivo. No necesitas entregarnos tu Constancia de Situación Fiscal. Si ya pasó el mes de tu compra tampoco hay problema: puedes pedir tu factura en cualquier momento del mismo año en que la hiciste. Entre más pronto la pidas, más fácil nos es localizar tu venta."
           }
         },
         {
@@ -211,6 +211,12 @@
             font-weight: 600;
         }
         .contact-info-item a:hover { color: var(--color-blue); }
+        .contact-info-item--correos { align-items: flex-start; }
+        .correos-area { list-style: none; margin: .2rem 0 0; padding: 0; }
+        .correos-area li { margin: 0 0 .55rem; line-height: 1.3; }
+        .correos-area .correo-area { display: block; font-size: .8rem; font-weight: 600; color: #64748b; }
+        .contact-info-item .correos-area a { font-size: .92rem; overflow-wrap: anywhere; }
+        @media (max-width: 480px) { .contact-info-item .correos-area a { font-size: .82rem; } }
 
         .contact-social-title {
             margin-top: 2rem;
@@ -424,13 +430,21 @@
                         </div>
                     </div>
 
-                    <div class="contact-info-item">
+                    <div class="contact-info-item contact-info-item--correos">
                         <div class="contact-info-icon blue">
                             <i class="fa-solid fa-envelope"></i>
                         </div>
                         <div>
-                            <strong>Correo de Ventas</strong>
-                            <span><a href="mailto:ventas@construacerosramar.mx" style="color:inherit">ventas@construacerosramar.mx</a></span>
+                            <strong>Correos por área</strong>
+                            <ul class="correos-area">
+                                <li><span class="correo-area">Ventas y cotizaciones</span> <a href="mailto:ventas@construacerosramar.mx">ventas<wbr>@construacerosramar.mx</a></li>
+                                <li><span class="correo-area">Facturación</span> <a href="mailto:contabilidad@construacerosramar.mx">contabilidad<wbr>@construacerosramar.mx</a></li>
+                                <li><span class="correo-area">Herrajes</span> <a href="mailto:herrajes@construacerosramar.mx">herrajes<wbr>@construacerosramar.mx</a></li>
+                                <li><span class="correo-area">Entregas</span> <a href="mailto:logistica@construacerosramar.mx">logistica<wbr>@construacerosramar.mx</a></li>
+                                <li><span class="correo-area">Proveedores</span> <a href="mailto:compras@construacerosramar.mx">compras<wbr>@construacerosramar.mx</a></li>
+                                <li><span class="correo-area">Bolsa de trabajo</span> <a href="mailto:recursoshumanos@construacerosramar.mx">recursoshumanos<wbr>@construacerosramar.mx</a></li>
+                                <li><span class="correo-area">Publicidad y redes</span> <a href="mailto:marketing@construacerosramar.mx">marketing<wbr>@construacerosramar.mx</a></li>
+                            </ul>
                         </div>
                     </div>
 
@@ -548,7 +562,7 @@
                     <details class="faq-item">
                         <summary>¿Facturan?</summary>
                         <div class="faq-cuerpo">
-                            <p><strong>Sí, todas nuestras ventas pueden facturarse.</strong> Pídela en el mostrador al momento de tu compra o escríbenos con tu ticket a la mano.</p>
+                            <p><strong>Sí, todas nuestras ventas pueden facturarse.</strong> Pídela en el mostrador al momento de tu compra o escríbenos con tu ticket a la mano, por WhatsApp o al correo <a href="mailto:contabilidad@construacerosramar.mx">contabilidad@construacerosramar.mx</a>.</p>
                             <p>Solo necesitamos estos cuatro datos:</p>
                             <ul>
                                 <li><strong>RFC</strong></li>
