@@ -26,7 +26,7 @@ const SUCURSALES_WA = [
   { id:'viguera',  nombre:'Viguera',                              wa:'5219514160571' },
   { id:'union',    nombre:'La Unión',                             wa:'5219512721019' },
   { id:'solaga',   nombre:'Solaga',                               wa:'5219512283104' },
-  { id:'tlacolula',nombre:'Tlacolula (próximamente)',             wa:'5219514760926' },
+  { id:'tlacolula',nombre:'Tlacolula',                            wa:'5219514760926' },
 ];
 
 /* Vive en memoria, no en el navegador: el aviso de privacidad dice que de
