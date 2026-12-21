@@ -1062,8 +1062,6 @@ cotización desde construacerosramar.com"*. It was corrected to `.mx` and the
 whole site is now free of `.com` mentions — keep it that way.
 
 ✅ **Instagram: `@ramar.oficial` is the current account** (user, 2026-12-21). All 12 Instagram links on the site already point to it. `@construaceros.ramar` is not used — don't link it.
-and `@construaceros.ramar`. The user has not said which is current. Don't change
-the social links until he does.
 
 ### Why the move — and the deploy discipline that goes with it
 
