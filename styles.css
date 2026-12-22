@@ -4430,7 +4430,7 @@ h3, h4,
         margin: .5rem 0 .5rem;
     }
     .nav-viga-perfil {
-        position: absolute; inset: 0 26px 0 0;
+        position: absolute; inset: 0;
         background:
             /* cascarilla de laminación: manchas y rayado del acero */
             repeating-linear-gradient(90deg, rgba(255,255,255,.035) 0 2px, transparent 2px 7px, rgba(0,0,0,.05) 7px 9px, transparent 9px 17px),
@@ -4445,10 +4445,14 @@ h3, h4,
         box-shadow: 0 10px 18px rgba(0,0,0,.55), 0 2px 0 rgba(0,0,0,.35);
         transform: translateX(-110%);
     }
-    .nav-viga-perfil::before { /* la punta: sección en I, acero cortado */
-        content: ''; position: absolute; top: 0; bottom: 0; right: -26px; width: 26px;
-        background: linear-gradient(135deg, #8d939b, #5f656d 45%, #a6acb3 70%, #6a7078);
-        clip-path: polygon(0 0,100% 0,100% 19%,60% 19%,60% 81%,100% 81%,100% 100%,0 100%,0 81%,40% 81%,40% 19%,0 19%);
+    .nav-viga-perfil { right: 0 !important; }
+    .nav-viga-perfil::before { /* la punta: corte limpio, canto biselado */
+        content: ''; position: absolute; top: -1px; bottom: 0; right: 0; width: 9px;
+        background:
+            linear-gradient(90deg, rgba(0,0,0,.45) 0 1px, transparent 1px),
+            linear-gradient(180deg, #d9dde2 0%, #a9afb6 18%, #8a9098 19%, #b8bdc3 50%, #8a9098 81%, #a9afb6 82%, #cfd3d8 100%);
+        box-shadow: inset -2px 0 0 rgba(255,255,255,.55), 2px 0 6px rgba(0,0,0,.45);
+        border-radius: 0 2px 2px 0;
     }
     .nav-links.active .nav-viga-perfil { animation: viga-entra .5s .14s cubic-bezier(.55,0,.9,.6) forwards; }
 
@@ -4574,4 +4578,57 @@ h3, h4,
 @media (prefers-reduced-motion: reduce) {
     .navbar.barra-entra .barra-viga-perfil, .navbar.barra-entra .nav-chispas i,
     .navbar.barra-entra .nav-chispas::after, .navbar.barra-entra .barra-viga { animation: none !important; }
+}
+
+/* ══════════════════════════════════════════
+   El acero en más lugares (2026-12-22)
+══════════════════════════════════════════ */
+/* 1. Títulos: cordón de soldadura que se dibuja al aparecer, con chispa en la punta */
+.section-title.soldar { position: relative; padding-bottom: .55rem; }
+.section-title.soldar::after,
+.section-title.soldar::before {
+    content: ''; position: absolute; bottom: 0; left: 0; height: 4px; border-radius: 3px;
+}
+.section-title.soldar.text-center::after, .section-title.soldar.text-center::before,
+.text-center > .section-title.soldar::after, .text-center > .section-title.soldar::before { left: calc(50% - 45px); }
+.section-title.soldar::after {
+    width: 0;
+    background: repeating-linear-gradient(90deg, #ffb35c 0 5px, var(--color-yellow) 5px 9px, #c85f0a 9px 11px);
+    box-shadow: 0 0 10px rgba(240,128,24,.55);
+}
+.section-title.soldar::before { /* la chispa que va soldando */
+    width: 8px; height: 8px; bottom: -2px; z-index: 1; opacity: 0;
+    background: #fff; border-radius: 50%;
+    box-shadow: 0 0 6px 3px #ffd08a, 0 0 16px 6px rgba(240,128,24,.7);
+}
+.section-title.soldar.soldado::after { animation: cordon .9s cubic-bezier(.4,0,.2,1) forwards; }
+.section-title.soldar.soldado::before { animation: punta-soldadura .9s cubic-bezier(.4,0,.2,1) forwards; }
+@keyframes cordon { to { width: 90px; } }
+@keyframes punta-soldadura {
+    0% { opacity: 1; transform: translateX(0) scale(1); }
+    20% { transform: translateX(18px) scale(1.4); } 40% { transform: translateX(36px) scale(.9); }
+    60% { transform: translateX(54px) scale(1.3); } 85% { opacity: 1; transform: translateX(80px) scale(1); }
+    100% { opacity: 0; transform: translateX(86px) scale(.4); }
+}
+
+/* 2 y 3. Chispazo reutilizable (botón de cotización, página de gracias) */
+.chispazo { position: absolute; width: 0; height: 0; pointer-events: none; z-index: 5000; }
+.chispazo i {
+    position: absolute; width: 14px; height: 2px; border-radius: 2px; opacity: 0;
+    background: linear-gradient(90deg, transparent, #ffe9b8 40%, #fff);
+    box-shadow: 0 0 6px 1px var(--color-yellow);
+    transform-origin: right center;
+    animation: chispa .6s ease-out forwards; animation-delay: var(--d);
+}
+.chispazo::after {
+    content: ''; position: absolute; left: -30px; top: -30px; width: 60px; height: 60px; border-radius: 50%;
+    background: radial-gradient(closest-side, #fff, rgba(255,214,140,.9) 30%, rgba(240,128,24,.4) 60%, transparent);
+    animation: destello .4s ease-out forwards; opacity: 0;
+}
+.golpe { animation: impacto .32s ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+    .section-title.soldar.soldado::after { animation: none; width: 90px; }
+    .section-title.soldar::before, .chispazo { display: none; }
+    .golpe { animation: none; }
 }

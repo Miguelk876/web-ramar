@@ -411,6 +411,13 @@ The user found the mobile menu dull (*"está muy sonso… algo de acero, como un
 - Everything is built by `main.js` (`li.nav-viga`, `li.nav-pie`, `.nav-velo`, `.barra-viga`), so the 8 pages' HTML did not change. `prefers-reduced-motion` turns all of it off.
 - Tested at 320×568, 360×640, 390×844, 740×360 (landscape), 1024×768, 1366×768 and 1920×1080 on index, catálogo and contacto: no horizontal scroll, every tap target ≥ 44 px, no JS errors.
 - ⛔ The beam end is plain steel: never paint it (painted ends are the internal calibre code).
+- **Beam end (2026-12-22):** the first version ended in a grey I-section cap glued on the right; the user found it ugly (*"es como una T… no se ve que tenga una terminación"*). It is now a **clean cut end**: a 9 px bevelled steel edge inside the beam, nothing sticking out.
+- **The same steel language in more places (2026-12-22)**, all in `main.js` + the end of `styles.css`, no page HTML changed except `gracias.html`'s `<body class="pagina-gracias">`:
+  - every `.section-title` gets an orange **weld bead** that is drawn left to right, with a white-hot spark at its tip, the first time it scrolls into view;
+  - the home **stats bar counts up** (26, 8, +1,000, +5,000) when it appears; the final text is always restored exactly;
+  - **"Agregar a mi cotización"** in the catalog fires a spark burst plus an impact shake (`window.chispazo(el)`);
+  - `gracias.html`'s title lands with the same spark burst.
+  Reduced motion turns all of it off (the bead is shown already drawn).
 
 ⛔ **Rule from the user (2026-12-21): every design change must work on a computer and on any phone, down to the most basic one** (*"Teléfono, cualquier tipo de teléfono, y hasta el más básico, y computadora. Siempre debes hacer eso."*). Test at least 320 px, 360 px, a landscape phone, a tablet and a desktop before showing it, and keep animations on transform/opacity so cheap phones stay smooth.
 

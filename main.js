@@ -78,6 +78,68 @@ document.addEventListener('DOMContentLoaded', () => {
         navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', cerrar));
     }
 
+    // ── El acero en más lugares ──
+    const quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Chispazo: chispas que salen de un punto de la pantalla. Lo usan el
+    // catálogo (al agregar a la cotización) y la página de gracias.
+    window.chispazo = function (el, lado) {
+        if (quieto || !el) return;
+        const r = el.getBoundingClientRect();
+        const c = document.createElement('span');
+        c.className = 'chispazo';
+        c.style.left = (window.scrollX + (lado === 'derecha' ? r.right - 6 : r.left + r.width / 2)) + 'px';
+        c.style.top = (window.scrollY + r.top + r.height / 2) + 'px';
+        let html = '';
+        for (let k = 0; k < 12; k++) {
+            const ang = (k / 12) * Math.PI * 2 + Math.random() * .4;
+            const dist = 40 + Math.random() * 50;
+            const x = Math.cos(ang) * dist, y = Math.sin(ang) * dist;
+            html += '<i style="--x:' + x.toFixed(0) + 'px;--y:' + y.toFixed(0) + 'px;--r:' +
+                (ang * 180 / Math.PI + 180).toFixed(0) + 'deg;--d:' + (Math.random() * .08).toFixed(2) + 's"></i>';
+        }
+        c.innerHTML = html;
+        document.body.appendChild(c);
+        el.classList.remove('golpe'); void el.offsetWidth; el.classList.add('golpe');
+        setTimeout(() => c.remove(), 900);
+    };
+
+    // Títulos: el cordón de soldadura se dibuja al llegar a ellos.
+    const titulos = document.querySelectorAll('.section-title');
+    if ('IntersectionObserver' in window) {
+        const obsTit = new IntersectionObserver(entries => {
+            entries.forEach(e => {
+                if (e.isIntersecting) { e.target.classList.add('soldado'); obsTit.unobserve(e.target); }
+            });
+        }, { threshold: 0.6 });
+        titulos.forEach(t => { t.classList.add('soldar'); obsTit.observe(t); });
+    }
+
+    // Barra de números del inicio: cuentan hacia arriba al aparecer.
+    const numeros = document.querySelectorAll('.sbar-num');
+    if (numeros.length && !quieto && 'IntersectionObserver' in window) {
+        const obsNum = new IntersectionObserver(entries => {
+            entries.forEach(e => {
+                if (!e.isIntersecting) return;
+                obsNum.unobserve(e.target);
+                const el = e.target, final = el.textContent.trim();
+                const m = final.match(/^(\D*)([\d,]+)(\D*)$/);
+                if (!m) return;
+                const meta = parseInt(m[2].replace(/,/g, ''), 10), t0 = performance.now(), dur = 1300;
+                (function paso(t) {
+                    const k = Math.min(1, (t - t0) / dur), v = Math.round(meta * (1 - Math.pow(1 - k, 3)));
+                    el.textContent = m[1] + v.toLocaleString('en-US') + m[3];
+                    if (k < 1) requestAnimationFrame(paso); else el.textContent = final;
+                })(t0);
+            });
+        }, { threshold: 0.5 });
+        numeros.forEach(n => obsNum.observe(n));
+    }
+
+    // Página de gracias: el título llega con un golpe de chispas.
+    const titGracias = document.querySelector('body.pagina-gracias .section-title');
+    if (titGracias) setTimeout(() => window.chispazo(titGracias), 350);
+
     // Scroll animation for sections
     const fadeElements = document.querySelectorAll('.fade-in');
 

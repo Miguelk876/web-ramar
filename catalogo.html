@@ -2494,6 +2494,7 @@ function agregarALista(id){
     const antes = txt.textContent;
     txt.textContent = '¡Agregado!';
     btn.classList.add('agregado');
+    if (window.chispazo) window.chispazo(btn);
     setTimeout(() => { txt.textContent = antes; btn.classList.remove('agregado'); }, 1600);
   }
 }
