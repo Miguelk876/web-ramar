@@ -419,6 +419,8 @@ The user found the mobile menu dull (*"está muy sonso… algo de acero, como un
   - `gracias.html`'s title lands with the same spark burst.
   Reduced motion turns all of it off (the bead is shown already drawn).
 
+**Mid-size screens (2026-12-26).** The user's iPhone Fold/"Duo" (open, ~1000 px CSS, landscape-ish) showed the desktop navbar with **Contacto cut off** on the right, and the hero logo filling half the screen. Fixed in a block at the end of `styles.css`: at 901–1240 px the navbar tightens (padding, gaps); at 901–1100 px the phone pill becomes a round 44 px WhatsApp button; and when the screen is ≥ 901 px wide but ≤ 900 px tall the hero logo is capped at `62vh`. Test 905, 1000, 1100, 1180, 1240 px as well as the usual sizes.
+
 ⛔ **Rule from the user (2026-12-21): every design change must work on a computer and on any phone, down to the most basic one** (*"Teléfono, cualquier tipo de teléfono, y hasta el más básico, y computadora. Siempre debes hacer eso."*). Test at least 320 px, 360 px, a landscape phone, a tablet and a desktop before showing it, and keep animations on transform/opacity so cheap phones stay smooth.
 
 ## Quote list (`catalogo.html`)

@@ -4632,3 +4632,31 @@ h3, h4,
     .section-title.soldar::before, .chispazo { display: none; }
     .golpe { animation: none; }
 }
+
+/* ══════════════════════════════════════════
+   Pantallas intermedias (iPad, plegables, iPhone Fold/Duo abierto,
+   laptops chicas): 901–1240 px. La barra de escritorio no cabía con las
+   fuentes reales y "Contacto" se salía por la derecha. (2026-12-26)
+══════════════════════════════════════════ */
+@media (min-width: 901px) and (max-width: 1240px) {
+    .navbar { padding: 0 1.25rem; gap: 1rem; }
+    .navbar .logo { flex-shrink: 0; }
+    .nav-links { gap: 1.35rem; flex-shrink: 1; min-width: 0; }
+    .nav-links a { white-space: nowrap; }
+    .navbar-phone { padding: .4rem .8rem; flex-shrink: 0; }
+    .contact-btn { margin-left: 0; flex-shrink: 0; padding: 0.5rem 1.1rem !important; }
+}
+/* Más angosto todavía: el teléfono queda como botón redondo de WhatsApp */
+@media (min-width: 901px) and (max-width: 1100px) {
+    .nav-links { gap: 1.1rem; }
+    .navbar-phone {
+        font-size: 0; gap: 0; width: 44px; height: 44px;
+        padding: 0; justify-content: center;
+    }
+    .navbar-phone i { font-size: 1.25rem; }
+}
+/* Pantallas anchas pero bajitas (tableta o plegable acostado): el logo del
+   inicio ocupaba media pantalla y empujaba el título hacia abajo. */
+@media (min-width: 901px) and (max-height: 900px) {
+    .hero-logo { width: min(760px, 92vw, 62vh); margin-bottom: 1.2rem; }
+}
